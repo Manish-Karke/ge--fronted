@@ -1,9 +1,10 @@
-import type { AuthRepository } from '@/features/auth/domain/repositories/AuthRepository';
+import type { AuthUser } from "../entities/AuthUser";
+import type { AuthRepository } from "../repositories/AuthRepository";
 
 export class GetCurrentUserUseCase {
-  constructor(private readonly authRepository: AuthRepository) {}
+    constructor(private readonly authRepository: AuthRepository) {}
 
-  execute() {
-    return this.authRepository.getCurrentUser();
-  }
+    async execute(): Promise<AuthUser> {
+        return this.authRepository.getCurrentUser();
+    }
 }

@@ -1,7 +1,19 @@
-import type { AuthUser } from '@/features/auth/domain/entities/AuthUser';
+import type { AuthSession, AuthUser } from "../entities/AuthUser";
+
+export type LoginInput = {
+    email: string;
+    password: string;
+};
+
+export type RegisterInput = {
+    name: string;
+    email: string;
+    password: string;
+};
 
 export interface AuthRepository {
-  login(email: string, password: string): Promise<AuthUser>;
-  register(name: string, email: string, password: string): Promise<AuthUser>;
-  getCurrentUser(): Promise<AuthUser | null>;
+    login(input: LoginInput): Promise<AuthSession>;
+    register(input: RegisterInput): Promise<AuthSession>;
+    getCurrentUser(): Promise<AuthUser>;
+    logout(): Promise<void>;
 }

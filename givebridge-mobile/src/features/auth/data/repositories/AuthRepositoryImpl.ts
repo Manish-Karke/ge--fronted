@@ -1,19 +1,35 @@
-import type { RemoteAuthDatasource } from '@/features/auth/data/datasources/RemoteAuthDatasource';
-import type { AuthUser } from '@/features/auth/domain/entities/AuthUser';
-import type { AuthRepository } from '@/features/auth/domain/repositories/AuthRepository';
+import type { AuthTokenStorage } from "../../../../core/storage/AuthTokenStorage";
+import type { AuthSession, AuthUser } from "../../domain/entities/AuthUser";
+import type {
+    AuthRepository,
+    LoginInput,
+    RegisterInput,
+} from "../../domain/repositories/AuthRepository";
+import type { RemoteAuthDatasource } from "../datasources/RemoteAuthDatasource";
 
 export class AuthRepositoryImpl implements AuthRepository {
-  constructor(private readonly datasource: RemoteAuthDatasource) {}
+    constructor(
+        private readonly datasource: RemoteAuthDatasource,
+        private readonly tokenStorage: AuthTokenStorage,
+    ) {}
 
-  login(email: string, password: string): Promise<AuthUser> {
-    return this.datasource.login(email, password);
-  }
+    async login(input: LoginInput): Promise<AuthSession> {
+        const session = await this.datasource.login(input);
+        await this.tokenStorage.saveToken(session.token);
+        return session;
+    }
 
-  register(name: string, email: string, password: string): Promise<AuthUser> {
-    return this.datasource.register(name, email, password);
-  }
+    async register(input: RegisterInput): Promise<AuthSession> {
+        const session = await this.datasource.register(input);
+        await this.tokenStorage.saveToken(session.token);
+        return session;
+    }
 
-  getCurrentUser(): Promise<AuthUser | null> {
-    return this.datasource.getCurrentUser();
-  }
+    async getCurrentUser(): Promise<AuthUser> {
+        return this.datasource.getCurrentUser();
+    }
+
+    async logout(): Promise<void> {
+        await this.tokenStorage.removeToken();
+    }
 }
