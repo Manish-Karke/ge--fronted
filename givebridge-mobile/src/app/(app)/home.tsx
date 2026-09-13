@@ -25,9 +25,32 @@ export default function HomeScreen() {
           <Pressable
             accessibilityLabel="Open your profile"
             className="h-12 w-12 items-center justify-center rounded-full bg-[#1f2a24]"
-            onPress={() => router.push('/(app)/my-needs')}>
+            onPress={() => router.push('/(app)/profile')}>
             <Text className="text-base font-bold text-[#f7c948]">AM</Text>
           </Pressable>
+        </View>
+
+        <View className="mt-6 rounded-2xl border border-[#eadfca] bg-white p-4">
+          <View className="flex-row items-center justify-between">
+            <View>
+              <Text className="text-xs font-bold uppercase tracking-widest text-[#b07b00]">Your Bridge balance</Text>
+              <View className="mt-2 flex-row items-baseline">
+                <Text className="text-3xl font-bold text-[#1f2a24]">1,280</Text>
+                <Text className="ml-2 text-sm font-semibold text-[#7d7468]">coins</Text>
+              </View>
+            </View>
+            <View className="items-end">
+              <Text className="text-sm font-bold text-[#1f2a24]">420 points</Text>
+              <Text className="mt-1 text-xs text-[#7d7468]">Community level 3</Text>
+            </View>
+          </View>
+          <View className="mt-4 h-2 overflow-hidden rounded-full bg-[#f1eadc]">
+            <View className="h-full w-[72%] rounded-full bg-[#f7c948]" />
+          </View>
+          <View className="mt-2 flex-row justify-between">
+            <Text className="text-xs text-[#7d7468]">Keep helping to level up</Text>
+            <Text className="text-xs font-semibold text-[#6f5b2a]">72%</Text>
+          </View>
         </View>
 
         <View className="mt-7 overflow-hidden rounded-[28px] bg-[#1f2a24] p-6">

@@ -89,7 +89,7 @@ type NeedRequestCardProps = {
   detail: string;
   raised: string;
   target: string;
-  progress: string;
+  progress: `${number}%`;
 };
 
 function NeedRequestCard({ category, title, detail, raised, target, progress }: NeedRequestCardProps) {
